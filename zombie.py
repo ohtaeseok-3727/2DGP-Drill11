@@ -2,7 +2,6 @@ import random
 import math
 import game_framework
 import game_world
-
 from pico2d import *
 
 # zombie Run Speed
@@ -66,7 +65,7 @@ class Zombie:
         pass
 
     def handle_collision(self, group, other):
-        if group == 'zombie:ball':
+        if group == 'zombie:ball' and other.stopped == False:
             self.hit += 1
             self.y -= 60
         pass
