@@ -68,4 +68,5 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
             self.hit += 1
+            self.y -= 60
         pass
