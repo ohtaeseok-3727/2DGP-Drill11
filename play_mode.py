@@ -21,19 +21,32 @@ def handle_events():
         else:
             boy.handle_event(event)
 
+
 def init():
     global boy
 
     grass = Grass()
     game_world.add_object(grass, 0)
-
+    game_world.add_collision_pairs('grass:ball', grass, None)
     boy = Boy()
     game_world.add_object(boy, 1)
+
+    zombies = [Zombie() for i in range(4)]
+    game_world.add_objects(zombies, 1)
+
+    global balls
+    balls=[Ball(random.randint(0, 1600), 60, 0)for i in range(20)]
+    game_world.add_objects(balls, 1)
+
+    game_world.add_collision_pairs('boy:ball', boy, None)
+    for ball in balls:
+        game_world.add_collision_pairs('boy:ball', None, ball)
 
 
 def update():
     game_world.update()
-
+    #업데이트 완료 후 충돌 체크
+    game_world.handle_collisions()
 
 def draw():
     clear_canvas()
