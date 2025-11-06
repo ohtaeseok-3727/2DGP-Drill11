@@ -35,6 +35,7 @@ class Zombie:
         self.dir = random.choice([-1,1])
         self.hit = 1
         game_world.add_collision_pairs('zombie:ball', self, None)
+        game_world.add_collision_pairs('boy:zombie', None, self)
 
 
     def getbb(self):
