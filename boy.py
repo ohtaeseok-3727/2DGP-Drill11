@@ -174,7 +174,7 @@ class Boy:
     def fire_ball(self):
         if self.ball_count > 0:
             self.ball_count -= 1
-            ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
+            ball = Ball(self.x+self.face_dir*40, self.y+60, self.face_dir * 15)
             game_world.add_object(ball, 1)
             game_world.add_collision_pairs('grass:ball', None, ball)
             game_world.add_collision_pairs('boy:ball', None, ball)
@@ -185,4 +185,6 @@ class Boy:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
             self.ball_count += 1
+        if group == 'boy:zombie':
+            quit()
         pass

@@ -31,31 +31,39 @@ class Zombie:
     def __init__(self):
         self.x, self.y = random.randint(1600-800, 1600), 150
         self.load_images()
-        self.frame = random.randint(0, 9)
+        self.walk_frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
+        self.hit = 1
 
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return (self.x - 100)/self.hit, (self.y - 100)/self.hit, (self.x + 100)/self.hit, (self.y + 100)/self.hit
 
     def update(self):
-        self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
+        self.walk_frame = (self.walk_frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
         self.x += RUN_SPEED_PPS * self.dir * game_framework.frame_time
         if self.x > 1600:
             self.dir = -1
         elif self.x < 800:
             self.dir = 1
         self.x = clamp(800, self.x, 1600)
+        if self.hit >2:
+            game_world.remove_object(self)
         pass
 
 
     def draw(self):
         if self.dir < 0:
-            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.walk_frame)].composite_draw(0, 'h', self.x, self.y, 200/self.hit, 200/self.hit)
         else:
-            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.walk_frame)].draw(self.x, self.y, 200/self.hit, 200/self.hit)
+
         draw_rectangle(*self.get_bb())
 
     def handle_event(self, event):
         pass
 
+    def handle_collision(self, group, other):
+        if group == 'zombie:ball':
+            self.hit += 1
+        pass
