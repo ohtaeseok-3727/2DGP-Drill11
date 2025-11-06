@@ -39,7 +39,7 @@ class Zombie:
 
 
     def getbb(self):
-        return (self.x - 100)/self.hit, (self.y - 100)/self.hit, (self.x + 100)/self.hit, (self.y + 100)/self.hit
+        return self.x - (100/self.hit), self.y - (100/self.hit), self.x + (100/self.hit), self.y + (100/self.hit)
 
     def update(self):
         self.walk_frame = (self.walk_frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
