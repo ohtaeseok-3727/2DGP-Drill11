@@ -170,7 +170,7 @@ class Boy:
     def draw(self):
         self.state_machine.draw()
         self.font.draw(self.x-10, self.y + 50, f'{self.ball_count:02d}', (255, 255, 0))
-        draw_rectangle(*self.getdb())
+        draw_rectangle(*self.getbb())
     def fire_ball(self):
         if self.ball_count > 0:
             self.ball_count -= 1
@@ -178,8 +178,9 @@ class Boy:
             game_world.add_object(ball, 1)
             game_world.add_collision_pairs('grass:ball', None, ball)
             game_world.add_collision_pairs('boy:ball', None, ball)
+            game_world.add_collision_pairs('zombie:ball', None, ball)
 
-    def getdb(self):
+    def getbb(self):
         return self.x-20, self.y-40, self.x+20, self.y+50 #바운딩 박스 만들기
 
     def handle_collision(self, group, other):

@@ -34,9 +34,10 @@ class Zombie:
         self.walk_frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
         self.hit = 1
+        game_world.add_collision_pairs('zombie:ball', self, None)
 
 
-    def get_bb(self):
+    def getbb(self):
         return (self.x - 100)/self.hit, (self.y - 100)/self.hit, (self.x + 100)/self.hit, (self.y + 100)/self.hit
 
     def update(self):
@@ -58,7 +59,7 @@ class Zombie:
         else:
             Zombie.images['Walk'][int(self.walk_frame)].draw(self.x, self.y, 200/self.hit, 200/self.hit)
 
-        draw_rectangle(*self.get_bb())
+        draw_rectangle(*self.getbb())
 
     def handle_event(self, event):
         pass

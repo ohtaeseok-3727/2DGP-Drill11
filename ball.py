@@ -18,7 +18,7 @@ class Ball:
 
     def draw(self):
         self.image.draw(self.x, self.y)
-        draw_rectangle(*self.getdb())
+        draw_rectangle(*self.getbb())
 
     def update(self):
         if self.stopped:
@@ -30,7 +30,7 @@ class Ball:
         # y 축 속도에 중력 가속도 적용
         self.yv -= GRAVITY * game_framework.frame_time  # m/s
 
-    def getdb(self):
+    def getbb(self):
         return self.x - 10, self.y - 10, self.x + 10, self.y + 10
 
     def handle_collision(self, group,  other):
